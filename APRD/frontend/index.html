@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXPLAY - O Marketplace Gamer que Você Pode Confiar">
+  <title>NEXPLAY - Marketplace Gamer Premium</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+</head>
+<body>
+  <header class="header">
+    <nav class="navbar container">
+      <a href="#" class="logo">
+        <img src="assets/icons/logo.svg" alt="NEXPLAY Logo" class="logo-img">
+        <span class="logo-text">NEXPLAY</span>
+      </a>
+      
+      <div class="nav-links">
+        <a href="#" class="nav-link">Início</a>
+        <a href="#" class="nav-link">Produtos</a>
+        <a href="#" class="nav-link">Categorias</a>
+        <a href="#" class="nav-link">Sobre</a>
+      </div>
+      
+      <div class="nav-actions">
+        <button class="btn btn-secondary" id="themeToggle">Tema</button>
+        <button class="btn btn-outline" id="loginBtn">Entrar</button>
+        <button class="btn btn-primary" id="registerBtn">Criar Conta</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title">
+            <span class="gradient-text">NEXPLAY</span>
+            <br>
+            O Marketplace Gamer que Você Pode Confiar
+          </h1>
+          <p class="hero-subtitle">
+            Encontre jogos, hardware, acessórios e muito mais. Com segurança, qualidade e preços incríveis.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary">Explorar Produtos</button>
+            <button class="btn btn-outline">Vender Agora</button>
+          </div>
+        </div>
+        <div class="hero-image floating">
+          <svg width="500" height="400" viewBox="0 0 500 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:0.3"/>
+                <stop offset="100%" style="stop-color:#7c3aed;stop-opacity:0.3"/>
+              </linearGradient>
+            </defs>
+            <rect x="50" y="50" width="400" height="300" rx="20" fill="url(#heroGrad)" stroke="#00d4ff" stroke-width="2"/>
+            <rect x="80" y="80" width="340" height="180" rx="10" fill="#12121a"/>
+            <rect x="180" y="280" width="140" height="20" rx="5" fill="#7c3aed"/>
+            <circle cx="150" cy="350" r="15" fill="#00d4ff"/>
+            <circle cx="350" cy="350" r="15" fill="#7c3aed"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container">
+        <h2 class="section-title">Por que escolher a NEXPLAY?</h2>
+        <div class="features-grid">
+          <div class="card">
+            <h3>🔒 Segurança Total</h3>
+            <p>Transações protegidas e verificação de identidade para sua tranquilidade.</p>
+          </div>
+          <div class="card">
+            <h3>⚡ Atendimento Rápido</h3>
+            <p>Suporte 24h e chat em tempo real com vendedores e clientes.</p>
+          </div>
+          <div class="card">
+            <h3>💰 Melhores Preços</h3>
+            <p>Cupons, cashback e programa de fidelidade para economizar mais.</p>
+          </div>
+          <div class="card">
+            <h3>⭐ Produtos Verificados</h3>
+            <p>Avaliações reais e sistema de disputas para garantir qualidade.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="products">
+      <div class="container">
+        <h2 class="section-title">Produtos em Destaque</h2>
+        <div class="products-grid" id="productsGrid">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="logo">
+            <img src="assets/icons/logo.svg" alt="NEXPLAY Logo" class="logo-img">
+            <span class="logo-text">NEXPLAY</span>
+          </div>
+          <p>O Marketplace Gamer que Você Pode Confiar.</p>
+        </div>
+        <div class="footer-section">
+          <h4>Links Úteis</h4>
+          <a href="#">Sobre Nós</a>
+          <a href="#">Termos de Uso</a>
+          <a href="#">Política de Privacidade</a>
+        </div>
+        <div class="footer-section">
+          <h4>Ajuda</h4>
+          <a href="#">Central de Ajuda</a>
+          <a href="#">Contato</a>
+          <a href="#">FAQ</a>
+        </div>
+        <div class="footer-section">
+          <h4>Pagamento</h4>
+          <p>Mercado Pago • Stripe • PIX</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 NEXPLAY. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

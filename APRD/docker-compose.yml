@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: nexplay_postgres
+    environment:
+      POSTGRES_USER: nexplay
+      POSTGRES_PASSWORD: nexplay123
+      POSTGRES_DB: nexplay
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - nexplay_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: nexplay_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - nexplay_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: nexplay_backend
+    ports:
+      - "3001:3001"
+    environment:
+      DATABASE_URL: "postgresql://nexplay:nexplay123@postgres:5432/nexplay?schema=public"
+      REDIS_URL: "redis://redis:6379"
+      NODE_ENV: production
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - nexplay_network
+
+  nginx:
+    image: nginx:alpine
+    container_name: nexplay_nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./frontend:/usr/share/nginx/html
+    depends_on:
+      - backend
+    networks:
+      - nexplay_network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  nexplay_network:
+    driver: bridge
